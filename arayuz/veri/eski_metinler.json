@@ -1,0 +1,1956 @@
+{
+ "kaynak": "eski_program v3.17 (motor_analiz.ALANLAR, DUGUMLER; motor_tasarim.AGAC, LINKLER, KARSILAMA, SLOGAN; motor_hesap.ADIMLAR, KONTROL_ADIM, SOGUTMA, TELLER, EMAYE)",
+ "ALANLAR": [
+  {
+   "k": "pos",
+   "ad": "Rotor konumu",
+   "sembol": "",
+   "v": "Dış rotor",
+   "b": "",
+   "sekil": "machine",
+   "tip": "Dış rotor: rotor dışarıda döner (drone motorları). İç rotor: rotor içeride döner.",
+   "sec": [
+    "Dış rotor",
+    "İç rotor"
+   ],
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "P",
+   "ad": "Kutup sayısı",
+   "sembol": "P",
+   "v": 14,
+   "b": "",
+   "sekil": "machine",
+   "tip": "Mıknatıs sayısı (çift olmalı).",
+   "sec": null,
+   "ek": false,
+   "tamsayi": true,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "kontrol",
+   "ad": "Kontrol tipi",
+   "sembol": "",
+   "v": "DC - tam gerilim (devri yük belirler)",
+   "b": "",
+   "sekil": "machine",
+   "tip": "DC: motor tam gerilimde çalışır, devri yük belirler. PWM: sürücü gazı kısar, motor anma devrinde anma gücünü verir.",
+   "sec": [
+    "DC - tam gerilim (devri yük belirler)",
+    "PWM - anma noktasında (gaz kısılır)"
+   ],
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "devre",
+   "ad": "Devre tipi",
+   "sembol": "",
+   "v": "Yıldız (Y), 3 faz",
+   "b": "",
+   "sekil": "machine",
+   "tip": "Yıldız: çoğu motor. Üçgen: aynı tur sayısıyla K_v kök(3) kat yüksek.",
+   "sec": [
+    "Yıldız (Y), 3 faz",
+    "Üçgen (Δ), 3 faz"
+   ],
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "Psurt",
+   "ad": "Sürtünme kaybı",
+   "sembol": "P_s",
+   "v": 2.0,
+   "b": "W",
+   "sekil": "machine",
+   "tip": "Rulman sürtünmesi, referans devirde. Devirle doğru orantılı değişir.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "Pruz",
+   "ad": "Rüzgâr kaybı",
+   "sembol": "P_r",
+   "v": 2.0,
+   "b": "W",
+   "sekil": "machine",
+   "tip": "Hava sürtünmesi, referans devirde. Devrin küpüyle değişir.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "nref",
+   "ad": "Referans devir",
+   "sembol": "n_ref",
+   "v": 20000,
+   "b": "rpm",
+   "sekil": "machine",
+   "tip": "Sürtünme ve rüzgâr kaybının verildiği devir.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "lead_mod",
+   "ad": "İlerletme ayarı",
+   "sembol": "",
+   "v": "Otomatik (en iyi açı)",
+   "b": "",
+   "sekil": "circuit",
+   "tip": "Otomatik: sürücü timing'i kendisi ayarlar. Sabit: ESC'de elle seçilen tek bir timing (aşağıdaki açı).",
+   "sec": [
+    "Otomatik (en iyi açı)",
+    "Sabit (aşağıdaki açı)"
+   ],
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Aşağıdaki sabit ilerletme açısı kullanılır.",
+   "goster": null
+  },
+  {
+   "k": "lead",
+   "ad": "İlerletme açısı",
+   "sembol": "θ",
+   "v": 15.0,
+   "b": "derece",
+   "sekil": "circuit",
+   "tip": "ESC'deki 'timing' (elektrik derecesi). Endüktansın geciktirdiği akımı öne alır. BLHeli: düşük 0, orta 15, yüksek 30.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "iletim",
+   "ad": "Tetik darbe genişliği",
+   "sembol": "",
+   "v": "120 derece (6 adımlı, trapez)",
+   "b": "",
+   "sekil": "circuit",
+   "tip": "120: klasik 6 adımlı ESC (her faz 120 derece iletimde). 180: sinüs sürüş (FOC).",
+   "sec": [
+    "120 derece (6 adımlı, trapez)",
+    "180 derece (sinüs, FOC)"
+   ],
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "Vt",
+   "ad": "Transistör düşümü",
+   "sembol": "V_t",
+   "v": 0.0,
+   "b": "V",
+   "sekil": "circuit",
+   "tip": "Her iletimdeki transistörün sabit gerilim düşümü (IGBT için 1-2 V). MOSFET'li ESC'de 0 bırakıp aşağıdaki R_DS(on)'u kullan.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "Rds",
+   "ad": "MOSFET iletim direnci R_DS(on)",
+   "sembol": "R_DS",
+   "v": 3.0,
+   "b": "mOhm",
+   "sekil": "circuit",
+   "tip": "ESC MOSFET'inin veri sayfasından (sıcakta). Küçük ESC 2-6 mOhm.",
+   "sec": null,
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "0 alınır (sadece transistör düşümü).",
+   "goster": null
+  },
+  {
+   "k": "Vd",
+   "ad": "Diyot düşümü",
+   "sembol": "V_d",
+   "v": 0.7,
+   "b": "V",
+   "sekil": "circuit",
+   "tip": "Serbest dönüş diyotu.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "fpwm",
+   "ad": "PWM frekansı",
+   "sembol": "f_PWM",
+   "v": 24.0,
+   "b": "kHz",
+   "sekil": "circuit",
+   "tip": "ESC ayarı. Tipik 16-48 kHz. Anahtarlama kaybını belirler.",
+   "sec": null,
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Anahtarlama kaybı hesaba katılmaz.",
+   "goster": null
+  },
+  {
+   "k": "tsw",
+   "ad": "Anahtarlama süresi (açma + kapama)",
+   "sembol": "t_sw",
+   "v": 100.0,
+   "b": "ns",
+   "sekil": "circuit",
+   "tip": "MOSFET ve sürücüye bağlı. Tipik 50-200 ns.",
+   "sec": null,
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Anahtarlama kaybı hesaba katılmaz.",
+   "goster": null
+  },
+  {
+   "k": "Sod",
+   "ad": "Dış çap",
+   "sembol": "D_sd",
+   "v": 22.0,
+   "b": "mm",
+   "sekil": "stator",
+   "tip": "Stator sac paketinin dış çapı. Dış rotorda hava aralığı bu çapın üstündedir.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "Sid",
+   "ad": "İç çap",
+   "sembol": "D_si",
+   "v": 7.4,
+   "b": "mm",
+   "sekil": "stator",
+   "tip": "Stator sac paketinin iç çapı. İç rotorda hava aralığı bu çapın altındadır.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "L",
+   "ad": "Boy",
+   "sembol": "L",
+   "v": 8.0,
+   "b": "mm",
+   "sekil": "stator",
+   "tip": "Sac paketinin eksenel boyu (bobin başları hariç).",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "sac",
+   "ad": "Çelik tipi",
+   "sembol": "",
+   "v": "NO20 (0,2 mm)",
+   "b": "",
+   "sekil": "stator",
+   "tip": "Sac malzemesi. Frekansa göre: 400 Hz altı 0,5 mm; 400-1000 Hz 0,35 mm; 1000 Hz üstü 0,2 mm ve ince. PLA seçersen stator demirsiz olur.",
+   "sec": "@cekirdek",
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "kfe",
+   "ad": "İstifleme katsayısı",
+   "sembol": "k_fe",
+   "v": 0.95,
+   "b": "",
+   "sekil": "stator",
+   "tip": "Saclar arasındaki yalıtım hariç demir oranı. 0,93-0,97. Masif ya da baskı parçada 1.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "Q",
+   "ad": "Oluk sayısı",
+   "sembol": "Q",
+   "v": 12,
+   "b": "",
+   "sekil": "stator",
+   "tip": "3'e bölünmeli. Kutup sayısıyla dengeli bir kombinasyon olmalı (12N14P, 9N12P gibi).",
+   "sec": null,
+   "ek": false,
+   "tamsayi": true,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "oluk_tipi",
+   "ad": "Oluk tipi",
+   "sembol": "",
+   "v": "1 - Paralel diş, düz dip",
+   "b": "",
+   "sekil": "stator",
+   "tip": "1-2: dişin kenarları paralel (diş genişliği verilir). 3: oluğun kenarları paralel. 4: b₁ ve b₂ ayrı ayrı verilir.",
+   "sec": [
+    "1 - Paralel diş, düz dip",
+    "2 - Paralel diş, yuvarlak dip",
+    "3 - Paralel oluk (dikdörtgen)",
+    "4 - Serbest (b₁ ve b₂ ayrı)"
+   ],
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "bypass",
+   "ad": "Doymuş dişte oluktan geçen akı",
+   "sembol": "",
+   "v": "Hesaba katma (doğrulanan model)",
+   "b": "",
+   "sekil": "stator",
+   "tip": "Diş 2 T civarında ya da üstünde çok doyduğunda akının bir kısmı dişin yanındaki oluk havasından geçer; diş amper-sarımı küçülür. Yayımlanmış motorlarla doğrulama bu kapalıyken yapıldı (o motorlarda kapalı hâli daha iyi tutuyor). Dişlerin çok doyduğu küçük motorlarda açıp FEMM ile karşılaştır.",
+   "sec": [
+    "Hesaba katma (doğrulanan model)",
+    "Hesaba kat (diş çok doymuşsa)"
+   ],
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "dismat",
+   "ad": "Diş malzemesi",
+   "sembol": "",
+   "v": "(stator sacı ile aynı)",
+   "b": "",
+   "sekil": "stator",
+   "tip": "Dişleri farklı malzemeden yapmak için (örneğin PLA gövde + çelik diş).",
+   "sec": "@cekirdek_ayni",
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Dişler stator sacıyla aynı.",
+   "goster": null
+  },
+  {
+   "k": "Hs0",
+   "ad": "Oluk ağzı yüksekliği",
+   "sembol": "h₀",
+   "v": 0.4,
+   "b": "mm",
+   "sekil": "slot",
+   "tip": "Diş ucunun düz kısmı. Mekanik dayanım için 0,3-1 mm.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "Hs1",
+   "ad": "Diş ucu omzu yüksekliği",
+   "sembol": "h₁",
+   "v": 0.4,
+   "b": "mm",
+   "sekil": "slot",
+   "tip": "Diş ucundan oluğa geçiş. Düz ya da eğimli olduğunu aşağıdaki \"Diş ucu omzu\" kutusunda seç.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "Hs2",
+   "ad": "Oluk derinliği",
+   "sembol": "h₂",
+   "v": 4.3,
+   "b": "mm",
+   "sekil": "slot",
+   "tip": "Bakırın oturduğu bölümün derinliği.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "Bs0",
+   "ad": "Oluk ağzı genişliği",
+   "sembol": "b₀",
+   "v": 1.5,
+   "b": "mm",
+   "sekil": "slot",
+   "tip": "Tel buradan geçer: tel çapının en az 2 katı. Dar ağız cogging'i azaltır.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "wt",
+   "ad": "Diş genişliği",
+   "sembol": "b_d",
+   "v": 2.3,
+   "b": "mm",
+   "sekil": "slot",
+   "tip": "Paralel dişte dişin kalınlığı. Bir kutbun akışını doymadan taşımalı.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": "tip in (1,2)"
+  },
+  {
+   "k": "Bs1",
+   "ad": "Oluk üst genişliği",
+   "sembol": "b₁",
+   "v": 3.0,
+   "b": "mm",
+   "sekil": "slot",
+   "tip": "Oluğun ağız tarafındaki genişliği.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": "tip in (3,4)"
+  },
+  {
+   "k": "Bs2",
+   "ad": "Oluk dibi genişliği",
+   "sembol": "b₂",
+   "v": 1.5,
+   "b": "mm",
+   "sekil": "slot",
+   "tip": "Oluğun dip tarafındaki genişliği.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": "tip == 4"
+  },
+  {
+   "k": "Rs",
+   "ad": "Oluk dibi köşe yarıçapı",
+   "sembol": "r_k",
+   "v": 0.0,
+   "b": "mm",
+   "sekil": "slot",
+   "tip": "Oluk dibinin iki köşesindeki yuvarlatma. Oluk alanını biraz azaltır.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "omuz",
+   "ad": "Diş ucu omzu (h₁ kısmı)",
+   "sembol": "",
+   "v": "Düz (h₁ boyunca genişlik b₁)",
+   "b": "",
+   "sekil": "slot",
+   "tip": "h₁ kısmının şekli. Düz: oluk ağzının altında hemen b₁ genişliğine açılır. Eğimli: h₁ boyunca b₀'dan b₁'e doğru genişler (çoğu drone motoru böyledir). Oluk alanını ve kaçak endüktansı değiştirir.",
+   "sec": [
+    "Düz (h₁ boyunca genişlik b₁)",
+    "Eğimli (h₁ boyunca b₀'dan b₁'e genişler)"
+   ],
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "par",
+   "ad": "Paralel kol",
+   "sembol": "a",
+   "v": 1,
+   "b": "",
+   "sekil": "winding",
+   "tip": "Faz sargısının kaç ayrı yola bölündüğü. Küçük motorlarda 1.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": true,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "zs",
+   "ad": "Oluktaki iletken sayısı",
+   "sembol": "z",
+   "v": 8,
+   "b": "",
+   "sekil": "winding",
+   "tip": "Bir olukta yan yana duran iletken (tur kenarı) sayısı. Çift katmanda her olukta iki bobin kenarı var: diş başına tur = bu sayı / 2.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": true,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "nstr",
+   "ad": "Damar sayısı",
+   "sembol": "n_d",
+   "v": 7,
+   "b": "",
+   "sekil": "winding",
+   "tip": "Bir iletkeni oluşturan paralel ince tel sayısı (demet).",
+   "sec": null,
+   "ek": false,
+   "tamsayi": true,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "dw",
+   "ad": "Tel çapı (çıplak)",
+   "sembol": "d",
+   "v": 0.25,
+   "b": "mm",
+   "sekil": "winding",
+   "tip": "Tek telin bakır çapı.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "wrap",
+   "ad": "Emaye kalınlığı (iki taraf)",
+   "sembol": "t_e",
+   "v": 0.03,
+   "b": "mm",
+   "sekil": "winding",
+   "tip": "Telin yalıtım kaplaması. Doluluk hesabına girer.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "tel",
+   "ad": "Tel malzemesi",
+   "sembol": "",
+   "v": "Bakır",
+   "b": "",
+   "sekil": "winding",
+   "tip": "Bakır: düşük direnç. Alüminyum: hafif ama %60 daha fazla direnç.",
+   "sec": "@tel",
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Bakır (58 MS/m, yoğunluk 8960) kullanılır.",
+   "goster": null
+  },
+  {
+   "k": "tel_sigma",
+   "ad": "Tel iletkenliği (elle)",
+   "sembol": "σ",
+   "v": 58.0,
+   "b": "MS/m",
+   "sekil": "winding",
+   "tip": "Kütüphanedeki tel yerine bu iletkenlik (20 C'de) kullanılır. Telin ölçülen direncinden ya da kataloğundan. Bakır 56-58, alüminyum 35.",
+   "sec": null,
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "İletkenlik tel malzemesinden alınır.",
+   "goster": null
+  },
+  {
+   "k": "emaye",
+   "ad": "Emaye sınıfı",
+   "sembol": "",
+   "v": "180 C sınıfı",
+   "b": "",
+   "sekil": "winding",
+   "tip": "Sargı sıcaklığından en az 20 C yüksek olmalı.",
+   "sec": "@emaye",
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Emaye sınıfı kontrol edilmez.",
+   "goster": null
+  },
+  {
+   "k": "lpay",
+   "ad": "Sargı başı uzaması (her uçta)",
+   "sembol": "l_pay",
+   "v": 0.5,
+   "b": "mm",
+   "sekil": "endins",
+   "tip": "Bobin dişin ucundan çıkarken sac paketinin dışına bu kadar taşar. Tur boyuna eklenir, direnci artırır.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "liner",
+   "ad": "Oluk yalıtımı",
+   "sembol": "t_y",
+   "v": 0.1,
+   "b": "mm",
+   "sekil": "endins",
+   "tip": "Oluk duvarındaki yalıtım kağıdı ya da epoksi kaplama kalınlığı.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "kama",
+   "ad": "Kama kalınlığı",
+   "sembol": "t_k",
+   "v": 0.0,
+   "b": "mm",
+   "sekil": "endins",
+   "tip": "Oluk ağzını kapatan kama. Kullanılmıyorsa 0.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "katyal",
+   "ad": "Katman yalıtımı",
+   "sembol": "t_ky",
+   "v": 0.0,
+   "b": "mm",
+   "sekil": "endins",
+   "tip": "Aynı oluktaki iki bobini ayıran yalıtım. Kullanılmıyorsa 0.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "kfill_sin",
+   "ad": "Doluluk sınırı",
+   "sembol": "k_dol",
+   "v": 0.65,
+   "b": "",
+   "sekil": "endins",
+   "tip": "Oluk doluluğu bunu geçerse hata verilir. Elle rahat sarım 0,45-0,55; dikkatli sarım 0,6-0,65.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "Rod",
+   "ad": "Dış çap",
+   "sembol": "D_rd",
+   "v": 27.5,
+   "b": "mm",
+   "sekil": "rotor",
+   "tip": "Dış rotorda: rotor kabının dış çapı (motorun dış çapı). İç rotorda: mıknatısların dış yüzeyi (hava aralığına bakan yüz).",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "Rid",
+   "ad": "İç çap",
+   "sembol": "D_ri",
+   "v": 22.7,
+   "b": "mm",
+   "sekil": "rotor",
+   "tip": "Dış rotorda: mıknatısların iç yüzeyi (hava aralığına bakan yüz). Hava aralığı = (bu çap - stator dış çapı) / 2. İç rotorda: rotor göbeğinin iç çapı (mil deliği).",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "Lr",
+   "ad": "Rotor boyu",
+   "sembol": "L_r",
+   "v": 8.0,
+   "b": "mm",
+   "sekil": "rotor",
+   "tip": "Rotorun (mıknatısların) eksenel boyu.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Rotor boyu stator boyuyla aynı alınır.",
+   "goster": null
+  },
+  {
+   "k": "kfe_r",
+   "ad": "Rotor istifleme katsayısı",
+   "sembol": "k_fe,r",
+   "v": 1.0,
+   "b": "",
+   "sekil": "rotor",
+   "tip": "Rotor sac paketliyse 0,93-0,97. Masif çelik kapta (drone) 1.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "rcelik",
+   "ad": "Çelik tipi",
+   "sembol": "",
+   "v": "Çelik 1010 (düşük karbon)",
+   "b": "",
+   "sekil": "rotor",
+   "tip": "Rotor gövdesi. Akı sabit olduğundan sıradan çelik yeterli. PLA, PETG ya da ABS seçersen gövde manyetik değildir: mıknatısların arkasına çelik halka (Rotor halkası) koyman gerekir.",
+   "sec": "@rotor",
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "halka",
+   "ad": "Mıknatıs arkası halka malzemesi",
+   "sembol": "",
+   "v": "(yok)",
+   "b": "",
+   "sekil": "rotor",
+   "tip": "Mıknatısların arkasına ince bir halka (örneğin PLA rotorda çelik halka).",
+   "sec": "@cekirdek_yok",
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Halka yok.",
+   "goster": null
+  },
+  {
+   "k": "hring",
+   "ad": "Halka kalınlığı",
+   "sembol": "t_h",
+   "v": 0.0,
+   "b": "mm",
+   "sekil": "rotor",
+   "tip": "Mıknatıs ile rotor gövdesi arasındaki halka.",
+   "sec": null,
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Halka yok.",
+   "goster": "halka var"
+  },
+  {
+   "k": "emb",
+   "ad": "Kutup kaplama oranı",
+   "sembol": "α",
+   "v": 0.85,
+   "b": "",
+   "sekil": "pole",
+   "tip": "Mıknatıs yayı / kutup adımı. Tipik 0,7-0,9. 1 = mıknatıslar arasında boşluk yok.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "offset",
+   "ad": "Ofset",
+   "sembol": "e",
+   "v": 0.0,
+   "b": "mm",
+   "sekil": "pole",
+   "tip": "0: mıknatıs her yerde aynı kalınlık. Büyürse mıknatısın kenarları incelir: zıt EMK sinüse yaklaşır, cogging azalır.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "mag",
+   "ad": "Mıknatıs tipi",
+   "sembol": "",
+   "v": "N42SH",
+   "b": "",
+   "sekil": "pole",
+   "tip": "NdFeB: harf sıcaklığı söyler: (yok) 80 C, H 120 C, SH 150 C, UH 180 C, EH 200 C, AH 230 C. Sayı gücü söyler: N52 > N42 > N35. Samaryum-kobalt 250-300 C, ferrit ucuz ama zayıf.",
+   "sec": "@miknatis",
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "mag_br",
+   "ad": "Mıknatıs B_r (elle)",
+   "sembol": "B_r",
+   "v": 1.2,
+   "b": "T",
+   "sekil": "pole",
+   "tip": "Kütüphanedeki mıknatıs yerine bu kalıcı akı yoğunluğu kullanılır. Çalışma sıcaklığındaki değer yazılır; sıcaklıkla değiştirilmez. Mıknatısın ölçülen değerini ya da yayımlanmış bir motorun değerini girmek için.",
+   "sec": null,
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "B_r kütüphanedeki mıknatıstan, sıcaklığa göre.",
+   "goster": null
+  },
+  {
+   "k": "mag_mur",
+   "ad": "Mıknatıs μr (elle)",
+   "sembol": "μ_r",
+   "v": 1.05,
+   "b": "",
+   "sekil": "pole",
+   "tip": "Mıknatısın geri dönüş geçirgenliği. NdFeB 1,03-1,10; ferrit 1,05-1,20.",
+   "sec": null,
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "μr kütüphanedeki mıknatıstan.",
+   "goster": null
+  },
+  {
+   "k": "lm",
+   "ad": "Mıknatıs kalınlığı",
+   "sembol": "l_m",
+   "v": 1.2,
+   "b": "mm",
+   "sekil": "pole",
+   "tip": "Hava aralığının en az 2 katı olmalı.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "dizilim",
+   "ad": "Mıknatıs dizilimi",
+   "sembol": "",
+   "v": "Radyal (N-S sırayla)",
+   "b": "",
+   "sekil": "pole",
+   "tip": "Halbach: her kutup birkaç parça, mıknatıslanma yönleri döner; akı statora toplanır. 3D baskı ve demirsiz motorlar için.",
+   "sec": [
+    "Radyal (N-S sırayla)",
+    "Halbach, kutup başına 2 parça",
+    "Halbach, kutup başına 3 parça",
+    "Halbach, kutup başına 4 parça"
+   ],
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Radyal (N-S sırayla).",
+   "goster": null
+  },
+  {
+   "k": "kl",
+   "ad": "Kaçak akı katsayısı",
+   "sembol": "k_l",
+   "v": 1.0,
+   "b": "",
+   "sekil": "pole",
+   "tip": "Hava aralığı alanının çarpanı. FEMM ile kalibre edilir.",
+   "sec": null,
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "1 alınır.",
+   "goster": null
+  },
+  {
+   "k": "kc",
+   "ad": "Carter düzeltmesi",
+   "sembol": "k_c",
+   "v": 1.0,
+   "b": "",
+   "sekil": "pole",
+   "tip": "Hesaplanan Carter katsayısının çarpanı. FEMM ile kalibre edilir.",
+   "sec": null,
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Carter katsayısı oluk ağzı ve hava aralığından otomatik.",
+   "goster": null
+  },
+  {
+   "k": "milmat",
+   "ad": "Mil malzemesi",
+   "sembol": "",
+   "v": "Çelik 1018 / 1020",
+   "b": "",
+   "sekil": "shaft",
+   "tip": "Manyetik mil (çelik) ya da manyetik olmayan (paslanmaz 304, alüminyum).",
+   "sec": "@cekirdek",
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "dmil",
+   "ad": "Mil çapı",
+   "sembol": "d_mil",
+   "v": 3.0,
+   "b": "mm",
+   "sekil": "shaft",
+   "tip": "Dış rotorda mil statorun ortasındaki delikten geçer. İç rotorda mil çapı = rotor iç çapı.",
+   "sec": null,
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Mil hesaba katılmaz (sadece aktif kütle).",
+   "goster": "dış rotor"
+  },
+  {
+   "k": "mextra",
+   "ad": "Mil, rulman, gövde, kapaklar",
+   "sembol": "",
+   "v": 10.0,
+   "b": "g",
+   "sekil": "shaft",
+   "tip": "Tahmini ek kütle.",
+   "sec": null,
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Ek kütle yok (sadece aktif parçalar).",
+   "goster": null
+  },
+  {
+   "k": "yuk",
+   "ad": "Yük tipi",
+   "sembol": "",
+   "v": "Fan yükü (devrin karesiyle artar)",
+   "b": "",
+   "sekil": "setup",
+   "tip": "Sabit güç: moment = güç / devir. Sabit devir: devir sabit, moment motorun verdiği. Sabit moment: devirden bağımsız. Doğrusal: moment devirle orantılı. Fan: moment devrin karesiyle artar (pervane, fan).",
+   "sec": [
+    "Sabit güç",
+    "Sabit devir",
+    "Sabit moment",
+    "Doğrusal moment (devirle artar)",
+    "Fan yükü (devrin karesiyle artar)"
+   ],
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "Pr",
+   "ad": "Anma çıkış gücü",
+   "sembol": "P_2",
+   "v": 200.0,
+   "b": "W",
+   "sekil": "setup",
+   "tip": "Anma devrinde milden alınan güç.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "V",
+   "ad": "Anma gerilimi",
+   "sembol": "V",
+   "v": 14.8,
+   "b": "V",
+   "sekil": "setup",
+   "tip": "Sürücüye gelen DC gerilim (batarya). 4S Li-po: 14,8 V.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "nr",
+   "ad": "Anma devri",
+   "sembol": "n_r",
+   "v": 26500.0,
+   "b": "rpm",
+   "sekil": "setup",
+   "tip": "Anma gücünün verildiği devir.",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "Top",
+   "ad": "Çalışma sıcaklığı",
+   "sembol": "T",
+   "v": 100.0,
+   "b": "C",
+   "sekil": "setup",
+   "tip": "Sargı ve mıknatıs bu sıcaklıkta kabul edilir (direnç ve B_r buna göre).",
+   "sec": null,
+   "ek": false,
+   "tamsayi": false,
+   "tik": false,
+   "kapali": "",
+   "goster": null
+  },
+  {
+   "k": "sicak",
+   "ad": "Sıcaklık",
+   "sembol": "",
+   "v": "Sabit (çalışma sıcaklığı)",
+   "b": "",
+   "sekil": "setup",
+   "tip": "Hesaptan al: program sargı ve mıknatıs sıcaklığını ısıl modelle tahmin eder, sonuç oturana kadar tekrarlar.",
+   "sec": [
+    "Sabit (çalışma sıcaklığı)",
+    "Hesaptan al (ısıl model, tekrarlı)"
+   ],
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Sabit: sargı ve mıknatıs çalışma sıcaklığında.",
+   "goster": null
+  },
+  {
+   "k": "Tamb",
+   "ad": "Ortam sıcaklığı",
+   "sembol": "T_ort",
+   "v": 30.0,
+   "b": "C",
+   "sekil": "setup",
+   "tip": "Isıl model için.",
+   "sec": null,
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Isıl model kullanılmaz.",
+   "goster": null
+  },
+  {
+   "k": "sogutma",
+   "ad": "Soğutma",
+   "sembol": "",
+   "v": "Pervane altında (drone)",
+   "b": "",
+   "sekil": "setup",
+   "tip": "Isıl model için.",
+   "sec": "@sogutma",
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Isıl model kullanılmaz.",
+   "goster": null
+  },
+  {
+   "k": "tfull",
+   "ad": "Tam yükte kalma süresi",
+   "sembol": "",
+   "v": 30.0,
+   "b": "s",
+   "sekil": "setup",
+   "tip": "Isınma bu süre sonundaki sıcaklığa göre değerlendirilir. Sürekli çalışma için 3600.",
+   "sec": null,
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Isıl model kullanılmaz.",
+   "goster": null
+  },
+  {
+   "k": "Imax",
+   "ad": "Batarya / ESC akım sınırı (0 = yok)",
+   "sembol": "I_maks",
+   "v": 35.0,
+   "b": "A",
+   "sekil": "setup",
+   "tip": "Kontrol için: çalışma noktası bu akımı geçerse hata verilir.",
+   "sec": null,
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Akım sınırı yok.",
+   "goster": null
+  },
+  {
+   "k": "Lkaynak",
+   "ad": "Endüktans kaynağı",
+   "sembol": "",
+   "v": "Yaklaşık formülden",
+   "b": "",
+   "sekil": "setup",
+   "tip": "FEMM taraması yapıldıysa ölçülen endüktans kullanılabilir.",
+   "sec": [
+    "Yaklaşık formülden",
+    "FEMM ölçümünden (varsa)",
+    "Hesaba katma (L = 0)"
+   ],
+   "ek": true,
+   "tamsayi": false,
+   "tik": true,
+   "kapali": "Endüktans formülden.",
+   "goster": null
+  }
+ ],
+ "DUGUMLER": [
+  [
+   "machine",
+   "Makine",
+   "",
+   "Motorun genel tipi: rotor içeride mi dışarıda mı, kutup sayısı, sürtünme ve rüzgâr kaybı, kontrol ve devre tipi."
+  ],
+  [
+   "circuit",
+   "Devre (sürücü)",
+   "",
+   "Sürücünün (ESC) ayarları: ilerletme açısı (timing), iletim açısı, transistör ve diyot düşümü."
+  ],
+  [
+   "stator",
+   "Stator",
+   "",
+   "Stator sac paketi: dış ve iç çap, boy, sac malzemesi, oluk sayısı ve oluk tipi."
+  ],
+  [
+   "slot",
+   "Oluk",
+   "",
+   "Oluğun ölçüleri. Seçtiğin kutu sağdaki şekilde kalın ve renkli gösterilir."
+  ],
+  [
+   "winding",
+   "Sargı",
+   "",
+   "Diş sargılı (konsantre), çift katman: her dişte bir bobin, her olukta iki bobin kenarı."
+  ],
+  [
+   "endins",
+   "Sargı başı ve yalıtım",
+   "",
+   "Bobin başlarının uzaması ve oluk içindeki yalıtımlar. Yalıtımlar bakıra kalan alanı azaltır."
+  ],
+  [
+   "rotor",
+   "Rotor",
+   "",
+   "Rotor gövdesi (dış rotorda kap, iç rotorda göbek) ve mıknatıs arkası halka."
+  ],
+  [
+   "pole",
+   "Kutup (mıknatıs)",
+   "",
+   "Mıknatısların malzemesi, kalınlığı, kaplama oranı ve ofseti."
+  ],
+  [
+   "shaft",
+   "Mil",
+   "",
+   "Mil malzemesi ve çapı."
+  ],
+  [
+   "setup",
+   "Analiz ayarı",
+   "",
+   "Analiz neye göre yapılacak: yük tipi, anma gücü, gerilim, devir, sıcaklık."
+  ]
+ ],
+ "AGAC": [
+  [
+   "motor",
+   "MOTOR (girdiler)",
+   ""
+  ],
+  [
+   "machine",
+   "Makine",
+   "motor"
+  ],
+  [
+   "circuit",
+   "Devre (sürücü)",
+   "motor"
+  ],
+  [
+   "stator",
+   "Stator",
+   "motor"
+  ],
+  [
+   "slot",
+   "Oluk",
+   "motor"
+  ],
+  [
+   "winding",
+   "Sargı",
+   "motor"
+  ],
+  [
+   "endins",
+   "Sargı başı ve yalıtım",
+   "motor"
+  ],
+  [
+   "rotor",
+   "Rotor",
+   "motor"
+  ],
+  [
+   "pole",
+   "Kutup (mıknatıs)",
+   "motor"
+  ],
+  [
+   "shaft",
+   "Mil",
+   "motor"
+  ],
+  [
+   "setup",
+   "Analiz ayarı",
+   "motor"
+  ],
+  [
+   "sonuclar",
+   "SONUÇLAR",
+   ""
+  ],
+  [
+   "sonuc",
+   "Sonuç tabloları",
+   "sonuclar"
+  ],
+  [
+   "rapor",
+   "Sorunlar ve seçenekler",
+   "sonuclar"
+  ],
+  [
+   "grafik",
+   "Grafikler",
+   "sonuclar"
+  ],
+  [
+   "hesap",
+   "Hesap adımları (sayılarla)",
+   "sonuclar"
+  ],
+  [
+   "formul",
+   "Formüller",
+   "sonuclar"
+  ],
+  [
+   "foy",
+   "Tasarım föyü",
+   "sonuclar"
+  ],
+  [
+   "femmust",
+   "FEMM",
+   ""
+  ],
+  [
+   "femm",
+   "FEMM: çiz ve tara",
+   "femmust"
+  ],
+  [
+   "femms",
+   "FEMM sonuçları",
+   "femmust"
+  ],
+  [
+   "diger",
+   "DİĞER",
+   ""
+  ],
+  [
+   "arsiv",
+   "Motor Arşivim",
+   "diger"
+  ],
+  [
+   "disa",
+   "Dışa aktar (rapor, DXF, STL)",
+   "diger"
+  ],
+  [
+   "kutup",
+   "Malzeme kütüphanesi",
+   "diger"
+  ],
+  [
+   "destek",
+   "Destek / Hakkında",
+   "diger"
+  ]
+ ],
+ "LINKLER": [
+  [
+   "YouTube",
+   "https://www.youtube.com/@lljoye01"
+  ],
+  [
+   "Discord",
+   "https://discord.gg/2fvEV6uEP"
+  ],
+  [
+   "Kick",
+   "https://kick.com/lljoye"
+  ],
+  [
+   "Instagram",
+   "https://www.instagram.com/srhtskrgl"
+  ],
+  [
+   "LinkedIn",
+   "https://tr.linkedin.com/in/serhat-%C5%9Fakiro%C4%9Flu-6b4aa2315"
+  ]
+ ],
+ "KARSILAMA": "Bu program, BLDC motor tasarımını öğrenmek ve denemek isteyen hobiciler, öğrenciler ve yeni başlayanlar için geliştirildi.\n\nGirdiğin ölçülere göre motorun devrini, akımını, verimini ve ısınmasını yaklaşık olarak hesaplar. Bir sorun varsa nerede olduğunu ve neler yapılabileceğini gösterir. Motorunu ücretsiz FEMM programıyla çizip tarayabilir, hesabı bu sonuca göre düzeltebilirsin. Hesaplar, yayımlanmış motor verileriyle karşılaştırılarak kontrol edildi.\n\nSonuçlar bir mühendislik tahminidir. Bir motoru üretmeden önce FEMM ve ölçümle doğrulamak gerekir.\n\nProgram ücretsizdir. Bir hata bulursan ya da bir fikrin olursa yazman, programın gelişmesine yardımcı olur. Bilgi paylaştıkça çoğalır.\n\nBir motor tasarladıysan sonuçlarını aşağıdaki kanallardan benimle paylaşabilirsin. Yeni videolardan haberdar olmak için bu kanalları takip edebilirsin.\n\nİyi tasarımlar.",
+ "SLOGAN": "Her şey biraz eğlenmek içindi.",
+ "YENILIKLER": [
+  [
+   "3.17",
+   [
+    "Düzeltme: Motor Arşivim'den açılan örnek motorlarda elle girilen mıknatıs B_r ve μr ile tel iletkenliği kapalı kalıyordu; yayımlanmış sonuçlarla karşılaştırma tablosu bu yüzden 3.14-3.16'da yanlış (devir %2-6, K_E %3-5 sapma) çıkıyordu. Artık açık."
+   ]
+  ],
+  [
+   "3.16",
+   [
+    "Sorunlar ve seçenekler: işe yaramayan yollar artık '...' ile yarım kalmıyor; 'Damar sayısı 7 → 21 arası denendi: bu sorun yine de çözülmüyor' gibi neyin denendiğini açıkça yazar.",
+    "Isıl model kapalıyken parça sıcaklığı denetimi Analiz ayarındaki çalışma sıcaklığıyla yapılır; kayıplardan çıkan kaba ısıl tahmin sınırı aşarsa HATA değil UYARI olarak söylenir (sargı sıcaklığı sabitken stator 386 C gibi çelişkili yazı çıkmaz)."
+   ]
+  ],
+  [
+   "3.15",
+   [
+    "Düzeltme: rotor gövdesi manyetik olmayan (PLA, alüminyum) ve mıknatıs arkasında çelik halka olan motorlarda akı artık sadece halkadan dönüyor. Önceki sürüm gövdeyi de demir sayıp havanın direncini ekliyordu; hava aralığı akısı yarı yarıya düşük çıkıyordu."
+   ]
+  ],
+  [
+   "3.14",
+   [
+    "Malzeme kütüphanesi yenilendi ve büyüdü: her malzemeden bir tane. 33 NdFeB sınıfı (N35-N52, H, SH, UH, EH, AH), samaryum-kobalt, ferrit ve bağlı mıknatıslar; 14 elektrik sacı (0,1-0,5 mm, kobalt-demir dahil), toz demir (SMC), masif çelikler, paslanmazlar, alüminyum, titanyum ve 3D baskı plastikleri (PLA, PETG, ABS, ASA, naylon, PC). Tipik değerler; kütüphanede düzeltilebilir.",
+    "Yayımlanmış bir motorun ya da ölçtüğün mıknatısın değeri için Kutup sayfasında 'Mıknatıs B_r (elle)' ve 'μr (elle)', Sargı sayfasında 'Tel iletkenliği (elle)' kutuları. Örnek motorlar bunlarla aynı sonucu verir.",
+    "İngilizce adlar kaldırıldı. Oluk ölçüleri artık b₀, b₁, b₂ (genişlik) ve h₀, h₁, h₂ (yükseklik); girdilerin yanında sembolleri yazar.",
+    "Grafikler: her grafiğin sayısal tablosu açılabilir. Hangi grafik (ya da aynı eksenli hepsi birlikte), hangi aralıklarla, kaç basamak seçilir; panoya kopyalanır ya da CSV kaydedilir.",
+    "Yeni göstergeler: motor sabiti K_m, hava aralığı kesme gerilmesi, demirde harcanan amper-sarım payı, oluk ağzı / tel çapı.",
+    "Mıknatıs zayıflama denetimi artık sıcaklıkta iç koersiviteye (H_cj) göre yapılır.",
+    "Üçgen bağlantıda 3. harmonik dolaşım akımının kaybı hesaba katılır.",
+    "Stator sayfasında isteğe bağlı 'Doymuş dişte oluktan geçen akı' (çok doymuş dişli küçük motorlar için).",
+    "Bakır artık standart 58 MS/m. Eski kayıtlar açılırken yeni adlara kendiliğinden çevrilir; FEMM sonuçları geçerli kalır (sadece verisi değişen saclarda yeniden tarama istenir: 0,1 ve 0,2 mm ince saclar, 0,5 mm M400-50A)."
+   ]
+  ],
+  [
+   "3.13",
+   [
+    "Düzeltme: başka bir motordan kalmış FEMM sonucu (ör. cogging) artık sonuç tablolarında ve grafiklerde görünmez; her motor sadece kendi FEMM taramasını gösterir.",
+    "Yeni taramadan önce klasördeki eski tarama dosyaları silinir.",
+    "FEMM 'Moment - rotor açısı' grafiğindeki kesik çizgi artık teorinin aynı akımda beklediği momenti gösterir (FEMM ile doğrudan karşılaştırma)."
+   ]
+  ],
+  [
+   "3.12",
+   [
+    "Tasarım sihirbazı: 'Sabit girdiler' (aynen kullanılır) ve 'İsterler' (dış çap, boy, kütle, akım, sargı sıcaklığı en fazla; güç, devir, verim en az...) ayrı. Hiçbiri zorunlu değil; pil gerilimi, güç ve devir dahil boş bırakılan her şeyi program seçer.",
+    "Sihirbaz 'Tasarla'ya basınca motorun neyde en iyi olacağını sorar: en verimli, en yüksek devir, en çok moment, en yüksek güç, en hafif.",
+    "Girdiklerin sihirbazın sağında ayrı listelenir; sonuçta isterlerin her biri için 'uyuyor / AŞIYOR' yazar.",
+    "FEMM analizi olan motorda motoru değiştiren bir girdiyi değiştirince sorar; değişirse eski FEMM sonuçları tablolardan ve grafiklerden kalkar. Eski çizimle tarama yapılmaz, önce yeniden çizmen istenir.",
+    "Isınma hesabı analitik hesabın kayıplarıyla yapılır; 'Hesaptan al' modunda sıcaklıklar onunla oturur."
+   ]
+  ],
+  [
+   "3.11",
+   [
+    "FEMM taramasının bilgisi saklanır: ne zaman yapıldığı, programın ve FEMM'in hangi sürümüyle, hangi hassasiyette, kaç çözümle ve kaç dakikada yapıldığı.",
+    "Bu bilgi FEMM sonuçları sayfasının üstünde, Motor Arşivim'de (FEMM sütununda tarih, ayrıntıda tamamı) ve raporda görünür.",
+    "FEMM'de çizim sürerken başka sayfaya geçince çıkan 'invalid command name' hatası giderildi; beklenmeyen hatalar hata_kaydi.txt dosyasına yazılır."
+   ]
+  ],
+  [
+   "3.9",
+   [
+    "Tasarım sihirbazı yenilendi: yazdıkların sabit kalır, boş bıraktıklarını program hedefe göre seçer; '(şimdiki kalsın)' yok, şimdiki tasarımla ilgisi yoktur.",
+    "Sihirbazda akım sınırı, soğutma gibi ek girdiler de yazılabilir ve hesaba katılır.",
+    "Sihirbaz sonucu 'eski -> yeni' değil, bulunan motorun bütün girdileri ve sonuçları olarak gösterilir; istenen sağlanamıyorsa nedeni ve önerisi yazılır.",
+    "Hiç çap yazılmazsa motorun boyutu istenen momente göre seçilir."
+   ]
+  ],
+  [
+   "3.8",
+   [
+    "Motor Arşivim: arşive eklerken FEMM sonucu yalnız o tasarıma aitse eklenir; başka bir tasarımın FEMM sonucu artık karışmaz.",
+    "Motor Arşivim: eklerken yazdığın not listede ayrı sütunda görünür.",
+    "Arşivdeki bir motoru şimdiki tasarımla karşılaştırma: motoru seç, 'Seçileni şimdiki tasarımla karşılaştır'.",
+    "Sonuç tablolarında 'Saklananı kaldır' düğmesi.",
+    "Seçim kutuları uzun adları tam gösterir; girdi bölmesi genişletilince kutular da genişler.",
+    "FEMM karşılaştırması: K_e teoriyle aynı tanımla hesaplanır, FEMM teorinin sacını kullanır, boyunduruklarda en yüksek değer ölçülür.",
+    "Güncellemeden sonra bu 'neler yeni' penceresi; Destek sayfasında sürüm notları."
+   ]
+  ]
+ ],
+ "ADIMLAR": [
+  [
+   "1",
+   "İsterler",
+   [
+    "pos",
+    "imode",
+    "T_in",
+    "P_in",
+    "n_in",
+    "yuk",
+    "V",
+    "Imax",
+    "Dmax",
+    "Lmax",
+    "Tamb",
+    "tfull"
+   ]
+  ],
+  [
+   "2",
+   "Malzemeler",
+   [
+    "sac",
+    "dismat",
+    "rcelik",
+    "halka",
+    "milmat",
+    "mag",
+    "Tm",
+    "tel",
+    "emaye",
+    "Tc",
+    "sicak"
+   ]
+  ],
+  [
+   "3",
+   "Oluk ve kutup",
+   [
+    "Q",
+    "P"
+   ]
+  ],
+  [
+   "4",
+   "Boyut (D ve L)",
+   [
+    "Dmode",
+    "Dman",
+    "Dpay",
+    "Lmode",
+    "Lman",
+    "TRV",
+    "lam",
+    "kvpay"
+   ]
+  ],
+  [
+   "5",
+   "Hava aralığı ve mıknatıs",
+   [
+    "g",
+    "lm",
+    "emb",
+    "dizilim",
+    "offset",
+    "kl",
+    "kc"
+   ]
+  ],
+  [
+   "6",
+   "Sarım sayısı (K_v)",
+   [
+    "baglanti",
+    "par"
+   ]
+  ],
+  [
+   "7",
+   "Tel ve akım",
+   [
+    "J",
+    "dw",
+    "wrap",
+    "kfill",
+    "liner",
+    "lpay"
+   ]
+  ],
+  [
+   "8",
+   "Oluk ve diş",
+   [
+    "oluk_tipi",
+    "Bt",
+    "wtmin",
+    "kfe",
+    "Hs0",
+    "Hs1",
+    "Bs0"
+   ]
+  ],
+  [
+   "9",
+   "Boyunduruk ve çaplar",
+   [
+    "By",
+    "Bry",
+    "hymin",
+    "hrymin",
+    "hring",
+    "dmin",
+    "dmil"
+   ]
+  ],
+  [
+   "10",
+   "Sürücü, kayıplar, performans",
+   [
+    "Rds",
+    "Vd",
+    "fpwm",
+    "tsw",
+    "iletim",
+    "lead_mod",
+    "lead",
+    "Lkaynak",
+    "pfe_el",
+    "Psurt",
+    "Pruz",
+    "mextra",
+    "sogutma"
+   ]
+  ]
+ ],
+ "KONTROL_ADIM": {
+  "Sargı dengesi": "3",
+  "Oluk sığıyor mu": "8",
+  "Oluk şekli": "8",
+  "Paralel kol": "6",
+  "Stator iç çapı / mil": "9",
+  "Mil çapı": "9",
+  "Gerilim yetiyor mu": "10",
+  "K_v hedefi": "6",
+  "Oluk doluluk": "8",
+  "Dış çap sınırı": "9",
+  "Paket boyu sınırı": "4",
+  "Batarya akımı sınırı": "10",
+  "Hava aralığı alanı": "5",
+  "Mıknatıs / hava aralığı oranı": "5",
+  "Mıknatıs sıcaklık sınıfı": "2",
+  "Emaye sınıfı": "2",
+  "Sac kalınlığı / frekans": "2",
+  "Tel oluk ağzından geçer mi": "7",
+  "Verim": "10",
+  "Akım yoğunluğu": "7",
+  "Diş akı yoğunluğu": "8",
+  "Stator boyunduruk akı yoğunluğu": "9",
+  "Rotor kabı akı yoğunluğu": "9",
+  "Sargı sıcaklığı": "10",
+  "Mıknatıs sıcaklığı": "10",
+  "Ölçüler üretilebilir mi": "4",
+  "Eksik malzeme": "2",
+  "Sıcaklık oturmadı": "2",
+  "Parça malzemesi sıcaklığı": "2",
+  "Dayanım (merkezkaç)": "9",
+  "Endüktans / ilerletme": "10",
+  "Üçgen: dolaşan akım": "6"
+ },
+ "SOGUTMA": {
+  "Pervane altında (drone)": 100,
+  "Fanlı": 40,
+  "Kapalı, doğal hava": 12
+ },
+ "TELLER": {
+  "Bakır": {
+   "rho20": 1.7241e-08,
+   "alfa": 0.00393,
+   "d": 8960,
+   "sigma": 58.0,
+   "cp": 385
+  },
+  "Alüminyum": {
+   "rho20": 2.82e-08,
+   "alfa": 0.00403,
+   "d": 2700,
+   "sigma": 35.5,
+   "cp": 900
+  },
+  "Bakır kaplı alüminyum (CCA)": {
+   "rho20": 2.67e-08,
+   "alfa": 0.004,
+   "d": 3630,
+   "sigma": 37.5,
+   "cp": 860
+  }
+ },
+ "EMAYE": {
+  "155 C sınıfı": 155,
+  "180 C sınıfı": 180,
+  "200 C sınıfı": 200,
+  "220 C sınıfı": 220
+ },
+ "OZET": [
+  [
+   "Do",
+   "Dış çap",
+   "mm"
+  ],
+  [
+   "L",
+   "Paket boyu",
+   "mm"
+  ],
+  [
+   "Nc",
+   "Sarım",
+   "tur"
+  ],
+  [
+   "nstr",
+   "Paralel tel",
+   "adet"
+  ],
+  [
+   "Kv",
+   "K_v",
+   "rpm/V"
+  ],
+  [
+   "Ir",
+   "Hat akımı",
+   "A"
+  ],
+  [
+   "Idc",
+   "Batarya akımı",
+   "A"
+  ],
+  [
+   "eff",
+   "Verim",
+   ""
+  ],
+  [
+   "fill",
+   "Oluk doluluk",
+   ""
+  ],
+  [
+   "duty",
+   "PWM",
+   ""
+  ],
+  [
+   "Bg",
+   "B_g",
+   "T"
+  ],
+  [
+   "mtop",
+   "Kütle",
+   "g"
+  ],
+  [
+   "Tsar",
+   "Sargı",
+   "C"
+  ]
+ ],
+ "ISTER": [
+  [
+   "Dmax",
+   "Motorun dış çapı en fazla",
+   "mm"
+  ],
+  [
+   "Lmax",
+   "Paket boyu en fazla",
+   "mm"
+  ],
+  [
+   "mmax",
+   "Kütle en fazla (aktif parçalar)",
+   "g"
+  ],
+  [
+   "Imax",
+   "Bataryadan akım en fazla",
+   "A"
+  ],
+  [
+   "Tmax",
+   "Sargı sıcaklığı en fazla (sürekli çalışmada)",
+   "C"
+  ],
+  [
+   "Pmin",
+   "Çıkış gücü en az",
+   "W"
+  ],
+  [
+   "nmin",
+   "Devir en az",
+   "rpm"
+  ],
+  [
+   "nmax",
+   "Devir en fazla",
+   "rpm"
+  ],
+  [
+   "effmin",
+   "Verim en az",
+   "%"
+  ]
+ ],
+ "SIH_HEDEF": [
+  "En yüksek verim",
+  "En yüksek güç yoğunluğu (W/g)",
+  "En düşük akım (en az bakır kaybı)",
+  "Hedef K_v / anma devrini yakala"
+ ],
+ "PILLER": [
+  12.0,
+  24.0,
+  48.0
+ ],
+ "KAPSAM": [
+  [
+   "q",
+   "oluk / (faz x kutup) q",
+   0.286,
+   0.857,
+   0.25,
+   0.95,
+   3
+  ],
+  [
+   "gtp",
+   "hava aralığı / kutup adımı",
+   0.021,
+   0.033,
+   0.015,
+   0.045,
+   2
+  ],
+  [
+   "lmg",
+   "mıknatıs kalınlığı / hava aralığı",
+   5.0,
+   13.8,
+   4.0,
+   17.0,
+   3
+  ],
+  [
+   "emb",
+   "elektriksel mıknatıs kaplaması",
+   0.674,
+   0.883,
+   0.62,
+   0.95,
+   3
+  ],
+  [
+   "f",
+   "elektrik frekansı (Hz)",
+   49.0,
+   619.0,
+   30.0,
+   800.0,
+   3
+  ],
+  [
+   "D",
+   "hava aralığı çapı (mm)",
+   40.1,
+   270.0,
+   30.0,
+   320.0,
+   3
+  ]
+ ],
+ "SEMBOL": {
+  "P": "P",
+  "Q": "Q",
+  "Sod": "D_sd",
+  "Sid": "D_si",
+  "L": "L",
+  "kfe": "k_fe",
+  "Hs0": "h₀",
+  "Hs1": "h₁",
+  "Hs2": "h₂",
+  "Bs0": "b₀",
+  "Bs1": "b₁",
+  "Bs2": "b₂",
+  "Rs": "r_k",
+  "wt": "b_d",
+  "par": "a",
+  "zs": "z",
+  "nstr": "n_d",
+  "dw": "d",
+  "wrap": "t_e",
+  "lpay": "l_pay",
+  "liner": "t_y",
+  "kama": "t_k",
+  "katyal": "t_ky",
+  "kfill_sin": "k_dol",
+  "Rod": "D_rd",
+  "Rid": "D_ri",
+  "Lr": "L_r",
+  "kfe_r": "k_fe,r",
+  "emb": "α",
+  "offset": "e",
+  "lm": "l_m",
+  "mag_br": "B_r",
+  "mag_mur": "μ_r",
+  "tel_sigma": "σ",
+  "hring": "t_h",
+  "dmil": "d_mil",
+  "Psurt": "P_s",
+  "Pruz": "P_r",
+  "nref": "n_ref",
+  "lead": "θ",
+  "Vt": "V_t",
+  "Vd": "V_d",
+  "Rds": "R_DS",
+  "fpwm": "f_PWM",
+  "tsw": "t_sw",
+  "Pr": "P_2",
+  "V": "V",
+  "nr": "n_r",
+  "Top": "T",
+  "Tamb": "T_ort",
+  "Imax": "I_maks",
+  "kl": "k_l",
+  "kc": "k_c"
+ },
+ "TIKLI": [
+  "lead_mod",
+  "Rds",
+  "fpwm",
+  "tsw",
+  "dismat",
+  "tel",
+  "tel_sigma",
+  "emaye",
+  "Lr",
+  "halka",
+  "hring",
+  "mag_br",
+  "mag_mur",
+  "dizilim",
+  "kl",
+  "kc",
+  "dmil",
+  "mextra",
+  "sicak",
+  "Tamb",
+  "sogutma",
+  "tfull",
+  "Imax",
+  "Lkaynak"
+ ]
+}

@@ -1,0 +1,19 @@
+MALZEME KATALOGLARI - bu klasore indirilecek dosyalar
+=====================================================
+Asagidaki baglantilari tarayicida ac, PDF'i bu klasore (kaynaklar) kaydet.
+Dosya adlarini degistirmene gerek yok.
+
+1) Avrupa elektrik saclari (35 sac, tam B-H ve kayip tablolari)
+   https://perso.uclouvain.be/ernest.matagne/ELEC2311/T2006/NOFP.pdf
+
+2) Ince saclar (NO12, NO18, NO20)
+   https://perso.uclouvain.be/ernest.matagne/ELEC2311/T2006/ThinNOFP.pdf
+
+3) Neodyum miknatislar (Arnold katalogu)
+   https://www.arnoldmagnetics.com/wp-content/uploads/2019/06/Arnold-Neo-Catalog.pdf
+
+Istege bagli (acilirsa indir, acilmazsa bos ver):
+4) JFE saclari (35JN250 vb.)
+   https://www.jfe-steel.co.jp/en/products/electrical/catalog/f1e-001.pdf
+5) JFE ince/ozel saclar (10JNEX900 vb.)
+   https://www.jfe-steel.co.jp/en/products/electrical/catalog/f1e-002.pdf

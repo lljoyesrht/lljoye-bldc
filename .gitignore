@@ -1,0 +1,40 @@
+__pycache__/
+*.pyc
+*.pyo
+# derleme çıktıları
+dist/
+build/
+derleme/cikti/
+derleme/derle_gunluk.txt
+*.spec.bak
+# sınama çıktıları (betikler depoda, çıktıları değil)
+arayuz/sinama/ekran/
+arayuz/sinama/cikti/
+arayuz/sinama/appdata/
+# FEMM'in ham çalışma dosyaları (yeniden üretilebilir; set.json ve dogrulama.json depoda)
+hakem/kos/
+*.ans
+*.fem
+hakem/sade/*/*.lua
+# telifli kaynak kataloglar ve tezler (bağlantılar malzeme/kaynaklar/INDIR.txt)
+*.pdf
+/kaynaklar/
+# çalışma notları
+DURUM.md
+OPUS_ICIN_*.md
+FABLE_ICIN_*.md
+VIDEO_*.md
+*.docx
+/eski_program/
+/femm42/
+/pc/
+arayuz/taslak/
+yeni/eski_denemeler/
+yeni/*_v[0-9]*.py
+yeni/devre_onceki.py
+yeni/devre_kanat1.py
+yeni/devre_yuksuz.py
+yeni/yuk_v11.txt
+kur.sh
+BURADAN_BASLA.md
+derleme/derle_eski.bat.txt
