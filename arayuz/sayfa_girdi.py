@@ -73,6 +73,9 @@ class GirdiSayfasi(QWidget):
             if a["k"] == "yuk" and d not in L: L = L + [d]
             import malzeme as ML
             e = ML.esdeger(d) if str(d) not in L else None
+            if not e and str(d) not in L:
+                k = ML.eski_addan(d)                  # eski adlandırma (ör. "Çelik 1010 (düşük karbon)") kütüphanedeki karşılığına çevrilir
+                if k and k in L: e = (k, "")
             if e: w.addItem("%s  → eşdeğer %s" % (d, e[0]), d)
             elif str(d) not in L: w.addItem("✖ %s (kütüphanede yok)" % d, d)
             for x in L: w.addItem(x, x)

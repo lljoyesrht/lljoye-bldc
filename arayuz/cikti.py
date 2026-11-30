@@ -7,7 +7,7 @@ import geo
 
 KOK = os.path.dirname(os.path.abspath(__file__))
 V = json.load(open(os.path.join(KOK, "veri", "eski_metinler.json"), encoding="utf-8"))
-SURUM = "4.0"; GELISTIREN = "Serhat Şakiroğlu"; YOK = None
+SURUM = "4.1"; GELISTIREN = "Serhat Şakiroğlu"; YOK = None
 
 
 def sy(x, b=3):

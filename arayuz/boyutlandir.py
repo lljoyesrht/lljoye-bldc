@@ -23,17 +23,28 @@ HEDEF = {  # anahtar: (ad, varsayılan, birim, kaynak ve aralık)
     "Bt": ("Diş akısı hedefi", 1.6, "T", "[P] Bölüm 6: diş 1,5-2,0 T; PM makinede aralığın alt kısmı."),
     "By": ("Stator boyunduruk akısı hedefi", 1.3, "T", "[P] Bölüm 6: 1,1-1,5 T; aralığın ortası."),
     "Byr": ("Rotor boyunduruk akısı hedefi", 1.3, "T", "[P] Bölüm 6: 1,1-1,7 T; aralığın alt yarısı."),
-    "J": ("Akım yoğunluğu hedefi", 4.75, "A/mm²", "[P] Bölüm 6: PMSM 3,5-6 A/mm² (dolaylı soğutma); aralığın ortası. Fanlı / pervane altında daha yükseği seçilebilir."),
+    "J": ("Akım yoğunluğu hedefi", None, "A/mm²", "Soğutmaya göre (Analiz ayarı): kapalı motor [P] Bölüm 6 PMSM 3,5-6 A/mm², aralığın ortası 4,75; fanlı 6-12 ve pervane altında 15-30 A/mm² "
+          "(Sorunlar sayfasındaki akım yoğunluğu denetimiyle aynı aralıklar), aralığın alt ucu seçildi."),
 }
+
+J_SOGUTMA = {"Kapalı, doğal hava": 4.75, "Fanlı": 6.0, "Pervane altında (drone)": 15.0}
+
+
+def varsayilan(anahtar, sogutma):
+    """HEDEF'te varsayılanı soğutmaya bağlı olanlar (σ ve J) için değer"""
+    if anahtar == "sigma": return sigma_varsayilan(sogutma)
+    if anahtar == "J": return J_SOGUTMA.get(str(sogutma), 4.75)
+    return HEDEF[anahtar][1]
 
 
 def sigma_varsayilan(sogutma): return 25.0 if str(sogutma).startswith("Kapalı") else 40.0
 
 
-def baslangic(A0, D=None, L=None, g=None, hedef=None):
-    """A0: şu anki girdiler (Q, P, V, Pr, nr, pos, malzemeler, oluk ağzı vb. buradan). D: motorun dış çapı (mm) ya da None; L: paket boyu (mm) ya da None; g: hava aralığı (mm) ya da None.
+def baslangic(A0, D=None, L=None, g=None, hedef=None, Lmax=None):
+    """A0: şu anki girdiler (Q, P, V, Pr, nr, pos, malzemeler, oluk ağzı vb. buradan). D: motorun dış çapı (mm) ya da None; L: paket boyu (mm) ya da None; g: hava aralığı (mm) ya da None;
+    Lmax: paket boyu üst sınırı (isterlerden; L verilmediğinde kendiliğinden bulunan boy bunu aşmaz).
     dönüş: (A, açıklamalar[(büyüklük, değer, kural ve kaynak)], hatalar[])"""
-    h = {k: v[1] for k, v in HEDEF.items()}; h["sigma"] = sigma_varsayilan(A0.get("sogutma")); h.update({k: v for k, v in (hedef or {}).items() if v})
+    h = {k: varsayilan(k, A0.get("sogutma")) for k in HEDEF}; h.update({k: v for k, v in (hedef or {}).items() if v})
     A = dict(A0); ack = []; hat = []
     out = str(A["pos"]).startswith("D"); Q, P = int(A["Q"]), int(A["P"]); V, Pr, nr = float(A["V"]), float(A["Pr"]), float(A["nr"])
     w = nr * 2 * math.pi / 60; T = Pr / w
@@ -89,15 +100,28 @@ def baslangic(A0, D=None, L=None, g=None, hedef=None):
             b = boyut(r, Lm)
             if out: return r + g + lm + b["hry"]
             return r + h0 + h1 + b["h2"] + b["hy"]
-        def L_of(r): return L if L is not None else T / (2 * math.pi * sig * (r * 1e-3) ** 2) * 1e3
-        lo, hi = 1.0, D / 2
-        for _ in range(80):
-            m = (lo + hi) / 2; x = dis_yaricap(m, L_of(m))
-            if x != x or x > D / 2: hi = m
-            else: lo = m
-        r = lo; Lm = L_of(r)
+        def coz(kat):
+            def L_of(r):
+                if L is not None: return L
+                x = T / (2 * math.pi * sig * (r * 1e-3) ** 2) * 1e3 * kat
+                return min(x, Lmax) if Lmax else x
+            lo, hi = 1.0, D / 2
+            for _ in range(80):
+                m = (lo + hi) / 2; x = dis_yaricap(m, L_of(m))
+                if x != x or x > D / 2: hi = m
+                else: lo = m
+            return lo, L_of(lo)
+        r, Lm = coz(1.0); uzatma = 1.0
+        if L is None:
+            # σ hedefiyle çıkan boyda bakır oluğa sığmıyorsa paket boyu adım adım uzatılır (daha uzun paket = daha az tur = daha az bakır).
+            while not (boyut(r, Lm)["h2"] > 0) and uzatma < 8 and not (Lmax and Lm >= Lmax - 1e-6):
+                uzatma *= 1.15; r, Lm = coz(uzatma)
         ack.append(("Hava aralığı yarıçapı", "%.3g mm" % r, "Dış çap %.3g mm'ye sığacak en büyük yarıçap (rotor/stator boyunduruğu, mıknatıs, oluk dahil)." % D))
-        if L is None: ack.append(("Paket boyu", "%.3g mm" % Lm, "T = 2 σ π r² L [P] Bölüm 1.5; σ = %.3g kPa %s" % (h["sigma"], HEDEF["sigma"][3])))
+        if L is None:
+            if uzatma > 1.0:
+                ack.append(("Paket boyu", "%.3g mm" % Lm, "T = 2 σ π r² L [P] Bölüm 1.5 ile σ = %.3g kPa'da bakır oluğa sığmadı; paket boyu sığana kadar uzatıldı "
+                            "(çıkan σ = %.3g kPa; [P]'deki aralık 10-60 kPa). Arama boyu bundan sonra da değiştirir." % (h["sigma"], T / (2 * math.pi * (r * 1e-3) ** 2 * Lm * 1e-3) / 1e3)))
+            else: ack.append(("Paket boyu", "%.3g mm" % Lm, "T = 2 σ π r² L [P] Bölüm 1.5; σ = %.3g kPa %s" % (h["sigma"], HEDEF["sigma"][3])))
         else: ack.append(("Teğetsel gerilme (sonuç)", "%.3g kPa" % (T / (2 * math.pi * (r * 1e-3) ** 2 * L * 1e-3) / 1e3), "D ve L verildiği için σ hedefi kullanılmadı; çıkan değer [P]'deki 10-60 kPa ile karşılaştır."))
     else:
         hat.append("Motorun dış çapı ya da paket boyundan en az birini ver (ikisi birden boşsa oran için kaynaklı bir kural yok)."); return A, ack, hat
@@ -129,4 +153,68 @@ def tur_tarama(A, oranlar=(0.55, 0.65, 0.75, 0.85, 1.0)):
     for o in oranlar:
         z = max(2, int(round(z0 * o / 2)) * 2)
         if z not in gor: gor.add(z); B = dict(A); B["zs"] = z; L.append(B)
+    return L
+
+
+# Şu anki tasarımı başka bir dış çapa geometrik olarak benzer biçimde taşır (bütün yarıçap yönündeki ölçüler ve tel çapı aynı oranla).
+# Katsayı yok: oran = istenen dış çap / şu anki dış çap. Paket boyu, tur ve damar sayısı değişmez (onları arama bulur).
+RADYAL = ("Sod", "Sid", "Rod", "Rid", "Hs0", "Hs1", "Hs2", "Bs0", "Bs1", "Bs2", "wt", "Rs", "lm", "hring", "dw")
+
+
+def olcekle(A0, D):
+    A = dict(A0); D0 = max(float(A["Sod"]), float(A["Rod"])); k = D / D0
+    for key in RADYAL:
+        if key in A:
+            try: A[key] = round(float(A[key]) * k, 3)
+            except (TypeError, ValueError): pass
+    return A, k, D0
+
+
+# ---------------------------------------------------------------------------------------------
+# SIFIRDAN TASARIM için parametreli kurulum. Tasarım şu sayılarla tanımlanır (hepsi mm, zs tam sayı):
+#   Q, P, D (motorun dış çapı), L (paket boyu), g (hava aralığı), lm (mıknatıs), hry (rotor boyunduruğu), hy (stator boyunduruğu), wt (diş), h2 (oluk derinliği), zs (oluktaki iletken)
+# Oluk ağzı / omuz ölçüleri (Hs0, Hs1, Bs0) ve malzemeler şu anki tasarımdan alınır. Tel, oluk gövdesini doluluk sınırına (kfill_sin) kadar dolduracak biçimde seçilir:
+#   damar sayısı, tel ağızdan geçecek kadar ince kalsın diye (tel ≤ ağzın yarısı, denetimdeki kural) en küçük uygun sayıdır. Katsayı yok; yalnız geometri ve doluluk sınırı.
+PARAM = ("Q", "P", "D", "L", "g", "lm", "hry", "hy", "wt", "h2", "zs")
+
+
+def parametreler(A):
+    """bir girdi sözlüğünden parametreler (kur()'un tersi)"""
+    G = geo.geometri(A)
+    return dict(Q=int(A["Q"]), P=int(A["P"]), D=max(float(A["Sod"]), float(A["Rod"])), L=float(A["L"]), g=G["g"], lm=float(A["lm"]), hry=G["hry"], hy=G["hy"],
+                wt=float(A["wt"]) if G["tip"] in (1, 2) else G["wt_hes"], h2=float(A["Hs2"]), zs=int(A["zs"]))
+
+
+def kur(A0, p):
+    """dönüş: (A, hata metni ya da None)"""
+    A = dict(A0); out = str(A["pos"]).startswith("D")
+    h0, h1, b0 = float(A["Hs0"]), float(A["Hs1"]), float(A["Bs0"])
+    D, g, lm, hry, hy, h2 = p["D"], p["g"], p["lm"], p["hry"], p["hy"], p["h2"]
+    A.update(Q=int(p["Q"]), P=int(p["P"]), L=round(p["L"], 2), Lr=round(p["L"], 2), lm=round(lm, 3), wt=round(p["wt"], 3), Hs2=round(h2, 3), zs=int(p["zs"]),
+             oluk_tipi="1 - Paralel diş, düz dip", omuz="Düz (h₁ boyunca genişlik b₁)", _on_halka=False)
+    if out:
+        Rod = D; Rid = D - 2 * (lm + hry); Sod = Rid - 2 * g; Sid = Sod - 2 * (h0 + h1 + h2 + hy)
+    else:
+        Sod = D; Sid = D - 2 * (h0 + h1 + h2 + hy); Rod = Sid - 2 * g; Rid = Rod - 2 * (lm + hry)
+    A.update(Sod=round(Sod, 3), Sid=round(Sid, 3), Rod=round(Rod, 3), Rid=round(Rid, 3))
+    if min(Sid, Rid) <= 1.0: return A, "iç çap kalmıyor"
+    G = geo.geometri(A)
+    if G["hatalar"]: return A, G["hatalar"][0]
+    if not geo.dizilim(A["Q"], A["P"]): return A, "dengeli sargı yok"
+    B1, B2 = G["Bs1"], G["Bs2"]; govde = (B1 + B2) / 2 * h2
+    kfill = float(A.get("kfill_sin") or 0.65); wrap = float(A.get("wrap") or 0)
+    pay = kfill * govde / int(p["zs"])                     # bir iletkene düşen emayeli alan
+    for nstr in range(1, 61):
+        dw = math.floor((math.sqrt(4 * pay / (math.pi * nstr)) - wrap) * 100) / 100
+        if dw <= b0 / 2: break
+    if dw < 0.1: return A, "tel 0,1 mm'nin altına iniyor"
+    A.update(nstr=nstr, dw=dw, par=1)
+    return A, None
+
+
+def topolojiler(A0):
+    """denenecek oluk/kutup sayıları: şu anki ve yaygın birkaç dengeli seçenek"""
+    L = [(int(A0["Q"]), int(A0["P"]))]
+    for q, p in ((12, 14), (12, 10), (9, 12), (12, 16), (9, 6), (6, 4), (18, 16)):
+        if (q, p) not in L and geo.dizilim(q, p): L.append((q, p))
     return L

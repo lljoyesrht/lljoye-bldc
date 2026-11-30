@@ -4,7 +4,7 @@
 ; lljoye BLDC Motor Tasarım – Inno Setup 6 betiği (isteğe bağlı). derle.bat Inno Setup kuruluysa bunu kendisi çalıştırır.
 #define Ad "lljoye BLDC Motor Tasarım"
 #ifndef Surum
-#define Surum "4.0"
+#define Surum "4.1"
 #endif
 [Setup]
 AppId={{6E1A7C2B-4D5F-4A8E-9B3C-2F1D0E7A5C41}
